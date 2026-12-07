@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://usernamegeneratoronline.github.io/sitemap.xml

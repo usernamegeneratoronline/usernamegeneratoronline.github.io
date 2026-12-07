@@ -9,6 +9,9 @@ Main site: https://usernamegeneratoronline.com/
 ## What is in this repo
 
 - `index.html` — the whole landing page (HTML + CSS + JS in one file, no build step).
+- `robots.txt` — allows all crawlers, points to the sitemap.
+- `sitemap.xml` — lists the homepage (the site's only page).
+- `favicon.png` / `favicon.ico` — the site icon (@ logo).
 
 ## Links to the main site
 
