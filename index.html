@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Username Generator — Free Username Ideas for Instagram, TikTok &amp; Gaming</title>
+    <meta name="description" content="Free username generator: type a keyword, pick a platform and style, and get 10 fresh username ideas instantly. No sign-up." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #191936;
+        --ink-soft: #4b4b63;
+        --ink-faint: #6d6d87;
+        --page: #f6f5fb;
+        --card: #ffffff;
+        --card-border: #e4e0f5;
+        --hero-a: #ece7fd;
+        --hero-b: #e2ecfe;
+        --purple: #7c3aed;
+        --purple-dark: #6d28d9;
+        --blue: #2563eb;
+        --grad: linear-gradient(92deg, #7c3aed 0%, #4f46e5 55%, #2563eb 100%);
+        --field: #fbfaff;
+        --field-border: #d9d4f2;
+        --badge: linear-gradient(135deg, #8b5cf6, #6366f1);
+        --cta-band: #191936;
+        --shadow-card: 0 10px 30px rgba(88, 60, 220, 0.10);
+        --shadow-pop: 0 4px 14px rgba(109, 40, 217, 0.28);
+        --skel-a: #e7e3f6;
+        --skel-b: #f5f2fe;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --ink: #f1efff;
+          --ink-soft: #c6c3e0;
+          --ink-faint: #9d99bd;
+          --page: #12101f;
+          --card: #1d1b31;
+          --card-border: #353257;
+          --hero-a: #1d1838;
+          --hero-b: #16223f;
+          --field: #17152a;
+          --field-border: #3b3763;
+          --cta-band: #221e42;
+          --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+          --shadow-pop: 0 4px 14px rgba(0, 0, 0, 0.45);
+          --skel-a: #262344;
+          --skel-b: #35315f;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--page);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      button, select, input { font: inherit; }
+      button, [role="button"], select, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      a { color: var(--purple); }
+      @media (prefers-color-scheme: dark) { a { color: #b79cff; } }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: linear-gradient(160deg, var(--hero-a) 0%, var(--hero-b) 100%);
+        padding: 52px 0 64px;
+        text-align: center;
+      }
+      .hero h1 {
+        margin: 0 auto 14px;
+        font-size: clamp(30px, 5.4vw, 46px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.12;
+        max-width: 720px;
+      }
+      .hero h1 .grad-text {
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero p.lede {
+        margin: 0 auto 10px;
+        max-width: 620px;
+        font-size: clamp(15px, 2.4vw, 17px);
+        color: var(--ink-soft);
+      }
+      .trust {
+        display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center;
+        margin: 14px 0 26px; font-size: 13.5px; font-weight: 600; color: var(--ink-soft);
+      }
+      .trust span { display: inline-flex; align-items: center; gap: 6px; }
+      .trust svg { width: 15px; height: 15px; flex: none; }
+
+      /* ---------- Tool card ---------- */
+      .tool {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        box-shadow: var(--shadow-card);
+        padding: 22px;
+        max-width: 780px;
+        margin: 0 auto;
+        text-align: left;
+      }
+      .tool label.field-label {
+        display: block; font-size: 13px; font-weight: 700; color: var(--ink-soft);
+        margin: 0 0 7px 2px; letter-spacing: 0.01em;
+      }
+      #keyword {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 16px;
+        border: 1.5px solid var(--field-border);
+        border-radius: 12px;
+        background: var(--field);
+        color: var(--ink);
+        outline: none;
+      }
+      #keyword:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16); }
+      .selects { display: flex; gap: 10px; margin-top: 14px; }
+      .selects .sel { flex: 1 1 0; min-width: 0; }
+      .selects select {
+        width: 100%;
+        padding: 10px 30px 10px 12px;
+        font-size: 14.5px; font-weight: 600;
+        border: 1.5px solid var(--field-border);
+        border-radius: 12px;
+        background: var(--field);
+        color: var(--ink);
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%237c3aed' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 11px center;
+        outline: none;
+        cursor: pointer;
+      }
+      .selects select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16); }
+      #generate {
+        width: 100%;
+        margin-top: 16px;
+        padding: 13px 20px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--grad);
+        color: #fff;
+        font-size: 16.5px; font-weight: 800;
+        letter-spacing: 0.01em;
+        cursor: pointer;
+        box-shadow: var(--shadow-pop);
+        transition: transform 0.12s ease, filter 0.12s ease;
+      }
+      #generate:hover { filter: brightness(1.07); }
+      #generate:active { transform: scale(0.985); }
+
+      /* ---------- Results ---------- */
+      .results { padding: 40px 0 8px; }
+      .results-head {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        gap: 12px; margin-bottom: 18px;
+      }
+      .results-head h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+      .results-head .count-note { font-size: 13.5px; color: var(--ink-faint); font-weight: 600; }
+      #copyAll {
+        padding: 10px 18px;
+        border-radius: 10px;
+        border: 1.5px solid var(--purple);
+        background: transparent;
+        color: var(--purple);
+        font-weight: 700; font-size: 14.5px;
+        cursor: pointer;
+        min-height: 2.75rem;
+      }
+      @media (prefers-color-scheme: dark) { #copyAll { color: #b79cff; border-color: #8b5cf6; } }
+      #copyAll:hover { background: rgba(124, 58, 237, 0.08); }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .name-card {
+        display: flex; align-items: center; gap: 12px;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        padding: 12px 14px;
+        box-shadow: 0 2px 10px rgba(88, 60, 220, 0.05);
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+        min-width: 0;
+      }
+      .name-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+      .num {
+        flex: none;
+        width: 34px; height: 34px;
+        border-radius: 10px;
+        background: var(--badge);
+        color: #fff;
+        font-size: 13px; font-weight: 800;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .name-text {
+        flex: 1 1 auto; min-width: 0;
+        font-weight: 700; font-size: 16px;
+        overflow-wrap: anywhere;
+      }
+      .icon-btn {
+        flex: none;
+        width: 40px; height: 40px;
+        border-radius: 10px;
+        border: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        cursor: pointer;
+        background: transparent;
+        color: var(--ink-faint);
+        padding: 0;
+      }
+      .icon-btn svg { width: 20px; height: 20px; }
+      .icon-btn.fav { color: #c9c4e6; }
+      @media (prefers-color-scheme: dark) { .icon-btn.fav { color: #55517a; } }
+      .icon-btn.fav.active { color: #e0245e; }
+      .icon-btn.fav.active svg path { fill: #e0245e; }
+      .copy-btn {
+        flex: none;
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 8px 14px;
+        min-height: 2.5rem;
+        border: 0; border-radius: 10px;
+        background: var(--grad);
+        color: #fff;
+        font-size: 13.5px; font-weight: 700;
+        cursor: pointer;
+      }
+      .copy-btn svg { width: 15px; height: 15px; }
+      .copy-btn.copied { background: #16a34a; }
+
+      /* ---------- Locked state: loading skeleton (like Facebook / YouTube) ---------- */
+      .skel-card {
+        display: flex; align-items: center; gap: 12px;
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        padding: 12px 14px;
+        min-height: 62px;
+        min-width: 0;
+      }
+      .skel {
+        background: linear-gradient(90deg, var(--skel-a) 25%, var(--skel-b) 50%, var(--skel-a) 75%);
+        background-size: 200% 100%;
+        animation: skel-shimmer 1.15s linear infinite;
+      }
+      .skel-num { flex: none; width: 34px; height: 34px; border-radius: 10px; }
+      .skel-line { flex: 1 1 auto; min-width: 0; height: 15px; border-radius: 8px; }
+      .skel-btn { flex: none; width: 72px; height: 36px; border-radius: 10px; }
+      @keyframes skel-shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+      #copyAll:disabled { opacity: 0.45; cursor: not-allowed; }
+      #copyAll:disabled:hover { background: transparent; }
+
+      /* ---------- More / CTA band ---------- */
+      .more-band {
+        margin: 26px 0 0;
+        background: var(--cta-band);
+        border-radius: 20px;
+        padding: 30px 26px;
+        text-align: center;
+        color: #fff;
+      }
+      .more-band h2 { margin: 0 0 8px; font-size: clamp(20px, 3.6vw, 26px); font-weight: 800; letter-spacing: -0.01em; }
+      .more-band p { margin: 0 auto 20px; max-width: 520px; color: #c9c6e8; font-size: 15px; }
+      .more-btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        background: var(--grad);
+        color: #fff; text-decoration: none;
+        font-weight: 800; font-size: 16px;
+        padding: 14px 28px;
+        border-radius: 12px;
+        box-shadow: var(--shadow-pop);
+        min-height: 3rem;
+      }
+      .more-btn:hover { filter: brightness(1.1); }
+      .more-btn svg { width: 18px; height: 18px; }
+      .more-band .fine { margin: 14px 0 0; font-size: 13px; color: #9793b8; }
+
+      /* ---------- Categories ---------- */
+      .section { padding: 46px 0 6px; }
+      .section h2 { font-size: clamp(21px, 3.6vw, 26px); font-weight: 800; letter-spacing: -0.01em; margin: 0 0 6px; text-align: center; }
+      .section .sub { text-align: center; color: var(--ink-soft); margin: 0 auto 24px; max-width: 540px; font-size: 15px; }
+      .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .cat {
+        border-radius: 16px; padding: 20px 18px; color: #fff; text-decoration: none;
+        display: block; min-height: 7.5rem;
+        transition: transform 0.12s ease;
+      }
+      .cat:hover { transform: translateY(-3px); }
+      .cat .cat-ico { width: 34px; height: 34px; margin-bottom: 12px; }
+      .cat h3 { margin: 0 0 4px; font-size: 16.5px; font-weight: 800; }
+      .cat p { margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.88); line-height: 1.45; }
+      .cat-ig { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+      .cat-tt { background: linear-gradient(135deg, #23233a, #0f766e); }
+      .cat-gm { background: linear-gradient(135deg, #2563eb, #7c3aed); }
+      .cat-rd { background: linear-gradient(135deg, #7c3aed, #db2777); }
+
+      /* ---------- How ---------- */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .step {
+        background: var(--card); border: 1px solid var(--card-border);
+        border-radius: 16px; padding: 20px;
+      }
+      .step .step-num {
+        width: 30px; height: 30px; border-radius: 9px; background: var(--badge);
+        color: #fff; font-weight: 800; font-size: 14px;
+        display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 5px; font-size: 15.5px; font-weight: 800; }
+      .step p { margin: 0; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+
+      footer {
+        margin-top: 52px;
+        border-top: 1px solid var(--card-border);
+        padding: 26px 0 34px;
+        text-align: center;
+        font-size: 14px; color: var(--ink-faint);
+      }
+      footer a { font-weight: 700; text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+      .lede a, .more-band p a { color: #7c3aed; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+      .lede a:hover, .more-band p a:hover { color: #2563eb; }
+
+      /* ---------- Toast ---------- */
+      #toast {
+        position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
+        background: #191936; color: #fff;
+        padding: 11px 20px; border-radius: 999px;
+        font-size: 14px; font-weight: 700;
+        opacity: 0; pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        z-index: 50; white-space: nowrap;
+      }
+      #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 860px) {
+        .cats { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 640px) {
+        .hero { padding: 38px 0 48px; }
+        .tool { padding: 16px; border-radius: 16px; }
+        .selects { gap: 7px; }
+        .selects select { font-size: 12.5px; padding: 9px 22px 9px 9px; background-position: right 7px center; }
+        .tool label.field-label { font-size: 12px; }
+        .grid { grid-template-columns: 1fr; }
+        .steps { grid-template-columns: 1fr; }
+        .results-head h2 { font-size: 19px; }
+        .name-text { font-size: 15px; }
+      }
+      @media (max-width: 430px) {
+        .cats { grid-template-columns: 1fr; }
+        .cat { min-height: 0; }
+        .copy-btn .copy-label { display: none; }
+        .copy-btn { padding: 8px 11px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; animation: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= HERO + TOOL ================= -->
+    <header class="hero">
+      <div class="wrap">
+        <h1>Free <span class="grad-text">Username Generator</span></h1>
+        <p class="lede">Type a name, word or interest, pick a platform and style, and get fresh username ideas in seconds — for Instagram, TikTok, gaming and more. This free <a href="https://usernamegeneratoronline.com/" target="_blank" rel="noopener">username generator</a> runs entirely in your browser.</p>
+        <div class="trust" aria-label="Highlights">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free forever</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No sign-up</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Instant results</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Nothing you type is stored</span>
+        </div>
+
+        <form class="tool" id="toolForm" autocomplete="off">
+          <label class="field-label" for="keyword">Name, word or interest</label>
+          <input id="keyword" type="text" placeholder="Enter a name, word or interest (e.g. gamer, travel, music)" maxlength="30" />
+          <div class="selects">
+            <div class="sel">
+              <label class="field-label" for="platform">Platform</label>
+              <select id="platform">
+                <option value="any" selected>Any platform</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="gaming">Gaming</option>
+                <option value="youtube">YouTube</option>
+                <option value="twitter">X / Twitter</option>
+              </select>
+            </div>
+            <div class="sel">
+              <label class="field-label" for="style">Style</label>
+              <select id="style">
+                <option value="any" selected>Any style</option>
+                <option value="cool">Cool</option>
+                <option value="cute">Cute</option>
+                <option value="aesthetic">Aesthetic</option>
+                <option value="funny">Funny</option>
+                <option value="professional">Professional</option>
+                <option value="gaming">Gaming</option>
+                <option value="unique">Unique</option>
+              </select>
+            </div>
+            <div class="sel">
+              <label class="field-label" for="length">Length</label>
+              <select id="length">
+                <option value="any" selected>Any length</option>
+                <option value="short">Short</option>
+                <option value="medium">Medium</option>
+                <option value="long">Long</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" id="generate">Generate Usernames</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- ================= RESULTS ================= -->
+      <section class="results" id="resultsSection" aria-live="polite">
+        <div class="results-head">
+          <div>
+            <h2>Your username ideas</h2>
+            <span class="count-note" id="countNote">10 ideas below — tap Copy to use one</span>
+          </div>
+          <button type="button" id="copyAll">Copy All Usernames</button>
+        </div>
+        <div class="grid" id="grid"></div>
+
+        <!-- ================= MORE ON THE FULL SITE ================= -->
+        <div class="more-band">
+          <h2>Want more usernames?</h2>
+          <p>This quick version shows 10 ideas. The full <a href="https://usernamegeneratoronline.com/" target="_blank" rel="noopener">username generator</a> gives you <strong>20 fresh usernames</strong> on every click — and Generate More keeps giving you brand-new ones, with no repeats.</p>
+          <a class="more-btn" id="moreBtn" href="https://usernamegeneratoronline.com/" target="_blank" rel="noopener">
+            Generate More on the Full Site
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="fine">Free forever · No sign-up · usernamegeneratoronline.com</p>
+        </div>
+      </section>
+
+      <!-- ================= CATEGORIES ================= -->
+      <section class="section">
+        <h2>Generators for every platform</h2>
+        <p class="sub">Each generator on the full site is tuned to that platform's rules and character limits.</p>
+        <div class="cats">
+          <a class="cat cat-ig" href="https://usernamegeneratoronline.com/instagram-username-generator/" target="_blank" rel="noopener">
+            <svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor"/></svg>
+            <h3>Instagram</h3>
+            <p>Aesthetic, lowercase handles with periods — the soft look that fits Instagram.</p>
+          </a>
+          <a class="cat cat-tt" href="https://usernamegeneratoronline.com/tiktok-username-generator/" target="_blank" rel="noopener">
+            <svg class="cat-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.8v3c-1.6 0-3-.5-4.1-1.3v6.3c0 3.4-2.4 5.7-5.6 5.7A5.5 5.5 0 0 1 5.5 15c0-3.1 2.5-5.6 5.7-5.5v3.1c-1.4-.3-2.7.8-2.7 2.3 0 1.3 1.1 2.4 2.5 2.4 1.5 0 2.6-1.1 2.6-2.8V3h3z"/></svg>
+            <h3>TikTok</h3>
+            <p>Short, catchy names people remember after one scroll — always within 24 characters.</p>
+          </a>
+          <a class="cat cat-gm" href="https://usernamegeneratoronline.com/gaming-username-generator/" target="_blank" rel="noopener">
+            <svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8h11A5.5 5.5 0 0 1 23 13.5c0 1.9-1.6 3.4-3.4 3.4-1.1 0-2-.5-2.7-1.2l-1-1.1H8.1l-1 1.1c-.7.8-1.6 1.2-2.7 1.2C2.6 16.9 1 15.4 1 13.5A5.5 5.5 0 0 1 6.5 8Z" transform="translate(0 1) scale(0.96)"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="16" cy="12" r="0.7" fill="currentColor"/><circle cx="18.2" cy="14.2" r="0.7" fill="currentColor"/></svg>
+            <h3>Gaming</h3>
+            <p>Gamertags built for the scoreboard — Xbox, Roblox, Discord, Twitch, Minecraft and more.</p>
+          </a>
+          <a class="cat cat-rd" href="https://usernamegeneratoronline.com/random-username-generator/" target="_blank" rel="noopener">
+            <svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.2" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="8.2" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.2" cy="15.8" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.8" cy="15.8" r="1.3" fill="currentColor" stroke="none"/></svg>
+            <h3>Random</h3>
+            <p>No keyword needed — 20 names mixing every style, for when you just want ideas fast.</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section class="section">
+        <h2>How it works</h2>
+        <p class="sub">Three quick steps — everything happens instantly in your browser.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Type a keyword</h3>
+            <p>Enter your name, a word you like, or an interest like gaming, travel or music. You can also leave it empty.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Pick platform &amp; style</h3>
+            <p>Choose where the name will be used and the style you want — cool, cute, aesthetic, funny, gaming and more.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Copy your favourite</h3>
+            <p>Get 10 ideas here, tap Copy on the one you like — or open the full site for 20 at a time and endless Generate More rounds.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        Made by <a href="https://usernamegeneratoronline.com/" target="_blank" rel="noopener">UsernameGeneratorOnline.com</a> — the free <a href="https://usernamegeneratoronline.com/" target="_blank" rel="noopener">username generator</a> for Instagram, TikTok, gaming &amp; more.
+      </div>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite">Copied!</div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var POOLS = {
+          cool: ["Nova", "Echo", "Blaze", "Onyx", "Vortex", "Zenith", "Frost", "Drift", "Rogue", "Astro", "Lunar", "Solar", "Neo", "Flux", "Orbit", "Pulse"],
+          cute: ["Pudding", "Mochi", "Peachy", "Bubbles", "Cupcake", "Honey", "Panda", "Kitty", "Berry", "Cloudy", "Daisy", "Mellow", "Puffy", "Twinkle", "Cookie", "Snuggle"],
+          aesthetic: ["luna", "velvet", "willow", "aura", "mist", "bloom", "dusk", "opal", "sage", "ivory", "celeste", "marble", "petal", "serene", "lilac", "golden"],
+          funny: ["Potato", "Noodle", "Banana", "Pickle", "Waffle", "Goofy", "Derpy", "Beans", "Muffin", "Socks", "Turnip", "Wobble", "Donut", "Llama", "Biscuit", "Pickles"],
+          professional: ["Prime", "Vertex", "Apex", "Summit", "Bridge", "North", "Atlas", "Sterling", "Harbor", "Crest", "Vantage", "Beacon", "Meridian", "Forge", "Pioneer", "Elite"],
+          gaming: ["Shadow", "Viper", "Titan", "Ghost", "Sniper", "Dragon", "Wolf", "Storm", "Blade", "Reaper", "Phoenix", "Venom", "Havoc", "Raptor", "Fury", "Omega"],
+          unique: ["Zephyr", "Quasar", "Nebula", "Cipher", "Ember", "Vesper", "Rune", "Quill", "Mythic", "Halcyon", "Ozone", "Pixel", "Nomad", "Echo", "Lyric", "Solace"]
+        };
+        var STYLE_KEYS = Object.keys(POOLS);
+        var FALLBACK_WORDS = ["nova", "echo", "luna", "pixel", "storm", "velvet", "orbit", "ember", "drift", "sage", "flux", "willow", "rogue", "aura", "zenith", "mochi"];
+
+        var seen = {};        // every name shown this visit — never repeated
+        var favourites = {};  // in-memory only, like the full site
+        var current = [];
+        var userGenerates = 0; // visitor's own Generate presses — the page-load batch does not count
+        var locked = false;   // after the visitor's first Generate, a loading skeleton points to the full site
+
+        var form = document.getElementById("toolForm");
+        var keywordEl = document.getElementById("keyword");
+        var platformEl = document.getElementById("platform");
+        var styleEl = document.getElementById("style");
+        var lengthEl = document.getElementById("length");
+        var grid = document.getElementById("grid");
+        var countNote = document.getElementById("countNote");
+        var moreBtn = document.getElementById("moreBtn");
+        var copyAllBtn = document.getElementById("copyAll");
+        var toast = document.getElementById("toast");
+        var toastTimer = null;
+
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+        function cleanKeyword(raw) {
+          return (raw || "").replace(/[^a-zA-Z0-9 ]/g, " ").trim().split(/\s+/).filter(Boolean).join("");
+        }
+
+        function lengthOK(name, bucket) {
+          var n = name.replace(/[^a-zA-Z0-9]/g, "").length;
+          if (bucket === "short") return n <= 10;
+          if (bucket === "medium") return n >= 9 && n <= 17;
+          if (bucket === "long") return n >= 15;
+          return true;
+        }
+
+        function buildName(keyword, styleKey, platform, lengthBucket) {
+          var pool = POOLS[styleKey];
+          var word = pick(pool);
+          var word2 = pick(pool);
+          var base = keyword || pick(FALLBACK_WORDS);
+          var K = cap(base.toLowerCase());
+          var k = base.toLowerCase();
+          var w = word;
+          var wl = word.toLowerCase();
+          var withNum = Math.random() < 0.28;
+          var num = withNum ? String(Math.floor(Math.random() * 99) + 1) : "";
+          var name;
+
+          if (styleKey === "aesthetic" || platform === "instagram") {
+            var variants = [
+              k + "." + wl,
+              wl + "." + k,
+              k + "_" + wl,
+              k + wl,
+              wl + k,
+              k + "." + wl + "." + word2.toLowerCase()
+            ];
+            name = pick(variants);
+            if (platform === "instagram" && Math.random() < 0.3) name = name.replace(/\./g, "_");
+          } else if (styleKey === "gaming" || platform === "gaming") {
+            var gvariants = [
+              K + w,
+              w + K,
+              K + w + num,
+              "The" + K + w,
+              K + "_" + w,
+              w + K + num
+            ];
+            name = pick(gvariants);
+          } else {
+            var cvariants = [
+              K + w,
+              w + K,
+              K + w + num,
+              K + "_" + wl,
+              K + w + word2,
+              "Its" + K + w
+            ];
+            name = pick(cvariants);
+          }
+
+          if (platform === "tiktok" && name.length > 24) name = name.replace(/\d+$/, "").slice(0, 24);
+          if (platform === "instagram" && name.length > 30) name = name.slice(0, 30);
+          if (platform === "twitter" && name.length > 15) name = name.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 15);
+          return name;
+        }
+
+        function generateBatch(count) {
+          var keyword = cleanKeyword(keywordEl.value);
+          var platform = platformEl.value;
+          var styleSel = styleEl.value;
+          var lengthBucket = lengthEl.value;
+          var out = [];
+          var guard = 0;
+          while (out.length < count && guard < 600) {
+            guard++;
+            var styleKey = styleSel === "any" ? pick(STYLE_KEYS) : styleSel;
+            if (platform === "gaming" && styleSel === "any" && Math.random() < 0.5) styleKey = "gaming";
+            var name = buildName(keyword, styleKey, platform, lengthBucket);
+            if (!name || seen[name.toLowerCase()]) continue;
+            if (lengthBucket !== "any" && !lengthOK(name, lengthBucket) && guard < 400) continue;
+            seen[name.toLowerCase()] = true;
+            out.push(name);
+          }
+          return out;
+        }
+
+        var heartSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z"/></svg>';
+        var copySVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+
+        function render(names) {
+          current = names;
+          grid.innerHTML = "";
+          names.forEach(function (name, i) {
+            var card = document.createElement("div");
+            card.className = "name-card";
+
+            var num = document.createElement("span");
+            num.className = "num";
+            num.textContent = (i + 1 < 10 ? "0" : "") + (i + 1);
+
+            var text = document.createElement("span");
+            text.className = "name-text";
+            text.textContent = name;
+
+            var fav = document.createElement("button");
+            fav.type = "button";
+            fav.className = "icon-btn fav" + (favourites[name] ? " active" : "");
+            fav.setAttribute("aria-label", "Save " + name + " as favourite");
+            fav.setAttribute("aria-pressed", favourites[name] ? "true" : "false");
+            fav.innerHTML = heartSVG;
+            fav.addEventListener("click", function () {
+              if (favourites[name]) { delete favourites[name]; }
+              else { favourites[name] = true; }
+              fav.classList.toggle("active", !!favourites[name]);
+              fav.setAttribute("aria-pressed", favourites[name] ? "true" : "false");
+              showToast(favourites[name] ? "Saved to favourites" : "Removed from favourites");
+            });
+
+            var copy = document.createElement("button");
+            copy.type = "button";
+            copy.className = "copy-btn";
+            copy.innerHTML = copySVG + '<span class="copy-label">Copy</span>';
+            copy.setAttribute("aria-label", "Copy " + name);
+            copy.addEventListener("click", function () {
+              copyText(name, function () {
+                copy.classList.add("copied");
+                showToast("Copied: " + name);
+                setTimeout(function () { copy.classList.remove("copied"); }, 1400);
+              });
+            });
+
+            card.appendChild(num);
+            card.appendChild(text);
+            card.appendChild(fav);
+            card.appendChild(copy);
+            grid.appendChild(card);
+          });
+        }
+
+        function copyText(text, done) {
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) { /* ignore */ }
+            document.body.removeChild(ta);
+            if (done) done();
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { if (done) done(); }, fallback);
+          } else { fallback(); }
+        }
+
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add("show");
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 1800);
+        }
+
+        // The full-site button follows the chosen platform's own generator page.
+        var PLATFORM_URLS = {
+          instagram: "https://usernamegeneratoronline.com/instagram-username-generator/",
+          tiktok: "https://usernamegeneratoronline.com/tiktok-username-generator/",
+          gaming: "https://usernamegeneratoronline.com/gaming-username-generator/"
+        };
+        function syncMoreLink() {
+          moreBtn.href = PLATFORM_URLS[platformEl.value] || "https://usernamegeneratoronline.com/";
+        }
+        platformEl.addEventListener("change", syncMoreLink);
+
+        // After the visitor's first Generate (10 names from their own keyword), no more
+        // names here: show a Facebook/YouTube-style loading skeleton instead, so the
+        // visitor continues on the full site. The 10 names shown on page load don't count.
+        function showLocked() {
+          current = [];
+          grid.innerHTML = "";
+          for (var i = 0; i < 10; i++) {
+            var card = document.createElement("div");
+            card.className = "skel-card";
+            card.setAttribute("aria-hidden", "true");
+            card.innerHTML = '<span class="skel skel-num"></span><span class="skel skel-line"></span><span class="skel skel-btn"></span>';
+            grid.appendChild(card);
+          }
+          countNote.textContent = "More names are waiting on the full site — tap the button below";
+          copyAllBtn.disabled = true;
+          syncMoreLink();
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (locked || userGenerates >= 1) {
+            locked = true;
+            showLocked();
+          } else {
+            userGenerates++;
+            render(generateBatch(10));
+          }
+          document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        copyAllBtn.addEventListener("click", function () {
+          if (!current.length) return;
+          copyText(current.join("\n"), function () { showToast("All 10 usernames copied"); });
+        });
+
+        // Show 10 ideas right away, like the full site does on load.
+        render(generateBatch(10));
+      })();
+    </script>
+  </body>
+</html>
